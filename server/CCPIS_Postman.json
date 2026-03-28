@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "CCPIS FullStack API",
+    "description": "Postman Collection for CyberCrime Predictive Intelligence System APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"analyst01\",\n  \"password\": \"secure123\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/auth/login", "host": ["http://localhost:5000"], "path": ["api", "auth", "login"] }
+      }
+    },
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"analyst01\",\n  \"password\": \"secure123\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/auth/register", "host": ["http://localhost:5000"], "path": ["api", "auth", "register"] }
+      }
+    },
+    {
+      "name": "Dashboard Stats",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:5000/api/dashboard/stats", "host": ["http://localhost:5000"], "path": ["api", "dashboard", "stats"] }
+      }
+    },
+    {
+      "name": "Predict Fraud Risk",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fraudType\": \"UPI\",\n  \"amount\": 50000,\n  \"time\": 14,\n  \"location\": \"T Nagar ATM\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/predict", "host": ["http://localhost:5000"], "path": ["api", "predict"] }
+      }
+    },
+    {
+      "name": "Analytics - Hotspots",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:5000/api/analytics/hotspots", "host": ["http://localhost:5000"], "path": ["api", "analytics", "hotspots"] }
+      }
+    },
+    {
+      "name": "Model Metrics",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:5000/api/model/metrics", "host": ["http://localhost:5000"], "path": ["api", "model", "metrics"] }
+      }
+    },
+    {
+      "name": "Retrain Model",
+      "request": {
+        "method": "POST",
+        "url": { "raw": "http://localhost:5000/api/model/retrain", "host": ["http://localhost:5000"], "path": ["api", "model", "retrain"] }
+      }
+    },
+    {
+      "name": "Export Intel",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:5000/api/export", "host": ["http://localhost:5000"], "path": ["api", "export"] }
+      }
+    }
+  ]
+}

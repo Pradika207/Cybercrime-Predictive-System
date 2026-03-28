@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-cyber-dark text-white font-sans overflow-x-hidden;
+        background: radial-gradient(circle at top right, #161b22, #0a0c10);
+    }
+}
+
+@layer components {
+    .glass-panel {
+        @apply bg-cyber-panel/40 backdrop-blur-md border border-white/10 rounded-xl;
+    }
+
+    .cyber-button {
+        @apply px-4 py-2 bg-cyber-panel border border-cyber-accent/30 text-cyber-accent rounded-md hover:bg-cyber-accent hover:text-cyber-dark transition-all duration-300 shadow-inner-glow hover:shadow-glow;
+    }
+
+    .nav-link {
+        @apply flex items-center gap-3 p-3 rounded-lg hover:bg-cyber-panel/60 transition-colors text-cyber-muted hover:text-cyber-accent;
+    }
+
+    .nav-link.active {
+        @apply bg-cyber-indigo/10 text-cyber-accent border-r-2 border-cyber-accent;
+    }
+
+    .stat-card {
+        @apply glass-panel p-6 flex flex-col gap-2 relative overflow-hidden;
+    }
+
+    .grid-bg {
+        background-size: 40px 40px;
+        background-image:
+            linear-gradient(to right, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-cyber-dark;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-cyber-panel rounded-full hover:bg-cyber-accent/30 transition-colors;
+}
+
+/* Leaflet Dark Theme */
+.leaflet-container {
+    @apply rounded-xl border border-white/10;
+    filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
+.cyber-popup .leaflet-popup-content-wrapper {
+    @apply bg-white rounded-lg border-none shadow-xl;
+}
